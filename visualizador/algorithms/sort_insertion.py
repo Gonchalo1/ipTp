@@ -14,8 +14,24 @@ def init(vals):
 
 def step():
     # TODO:
+    global items, n,i,j #importante declarar items
     # - Si i >= n: devolver {"done": True}.
+    if i>=n:
+        return{"done":True}
     # - Si j es None: empezar desplazamiento para el items[i] (p.ej., j = i) y devolver un highlight sin swap.
+    if j is None:
+        j=i
+        return{"a":i, "b":None, "swap": False, "done": False }
     # - Mientras j > 0 y items[j-1] > items[j]: hacer UN swap adyacente (j-1, j) y devolverlo con swap=True.
+    if j > 0 and items[j] < items[j-1]:
+        a_idx= j
+        b_idx=j-1
+        items[j], items[j-1] = items[j-1], items[j]
+        j -= 1
+        return {"a": a_idx, "b": b_idx, "swap": True, "done": False}
     # - Si ya no hay que desplazar: avanzar i y setear j=None.
+    i += 1
+    j = None
+    return {"a": i, "b": None, "swap": False, "done": False}
+
     return {"done": True}
